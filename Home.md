@@ -1,6 +1,22 @@
 # 康冠时代会话存档 / CROWN TIME WeCom Archive
 
-这里记录项目的产品决策、工程实践与独立开发经历。
+这里是项目的公开文档与项目历史。公开说明优先在 Wiki 维护；源代码、快速开始、贡献流程、架构决策记录，以及服务运行时读取的知识库源文件仍在主仓库。
+
+## 用户文档
+
+- [自托管安装与升级](Installation) — 部署前提、版本策略、凭据和升级检查。
+- [配置说明](Configuration) — 管理后台设置、企业微信和媒体存储配置。
+- [常见问题](FAQ) — 自托管、云托管、数据安全与留存。
+- [开始使用](Getting-Started) · [产品功能](Features) · [企业微信接入前准备](WeCom-Prerequisites)
+- [用户指南](User-Guide) · [企业微信接入](WeCom-Integration) · [故障排查](Troubleshooting)
+- [价格与套餐](Pricing) · [联系人头像](Contact-Avatars)
+
+## 开发者文档
+
+- [架构概览](Architecture-Overview) — 组件边界、租户边界和决策记录入口。
+- [API 参考](API-Reference) · [数据模型](Data-Model)
+- [部署参考](Deployment) · [运维参考](Operations)
+- [贡献与本地开发](https://github.com/zuohaisu/wecom-archive/blob/main/CONTRIBUTING.md) — 开发环境、验证与 PR 流程。
 
 ## 项目故事
 
