@@ -12,11 +12,11 @@ The documents below remain in the source repository because GitHub, the applicat
 ## Architecture and decisions
 
 - [Architecture source](https://github.com/zuohaisu/wecom-archive/blob/main/docs/ARCHITECTURE.md) — included in the application image and AI knowledge base. For human navigation, start with the Wiki [architecture overview](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview).
-- [ADR template](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0000-template.md) · [Conversation domain model](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0001-conversation-domain-model.md) · [Module boundaries](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0002-module-boundaries-and-composition-root.md)
+- [ADR template](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0000-template.md) · [Module boundaries](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0002-module-boundaries-and-composition-root.md)
 - [WeChat Pay gates](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0004-annual-plan-wechat-pay-gates.md) · [Billing lifecycle](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0005-saas-billing-lifecycle-refunds-and-service-gates.md) · [Alipay PC payment](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0006-alipay-pc-page-pay.md)
 - [API telemetry](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0007-api-performance-telemetry.md) · [Runtime edition policies](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0008-runtime-edition-policies.md) · [Open-source strategy](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0009-open-source-strategy.md)
 
-ADRs remain versioned alongside the code decisions they record. Wiki explanations can link to them.
+Current ADRs remain versioned alongside the code decisions they record. The unadopted [historical ADR-0001](https://github.com/zuohaisu/wecom-archive/wiki/Historical-ADR-0001-Conversation-Domain-Model) is preserved in the Wiki.
 
 ## Runtime AI knowledge sources
 

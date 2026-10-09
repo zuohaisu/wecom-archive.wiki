@@ -4,6 +4,8 @@
 
 See also the [Historical Architecture Map](https://github.com/zuohaisu/wecom-archive/wiki/Historical-Architecture-Map), which predates the current AGPL and self-hosted decisions.
 
+The [historical ADR-0001 conversation domain model](https://github.com/zuohaisu/wecom-archive/wiki/Historical-ADR-0001-Conversation-Domain-Model) records an unadopted migration proposal; it is not a current architecture contract.
+
 ## Project Documentation Report — 365 WeCom Archive
 
 > Historical QA artifact from the 2026-07-10 documentation refresh review.

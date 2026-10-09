@@ -49,6 +49,7 @@ writes, exports, and worker operations.
 
 ## Decision records
 
+- [Historical ADR-0001 — conversation domain model proposal](https://github.com/zuohaisu/wecom-archive/wiki/Historical-ADR-0001-Conversation-Domain-Model) is an unadopted proposal preserved for context, not a current implementation contract.
 - [ADR-0008 — runtime edition and self-hosted policy](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0008-runtime-edition-policies.md) is the current edition decision.
 - [ADR-0005 — cloud billing lifecycle and service gates](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0005-saas-billing-lifecycle-refunds-and-service-gates.md) remains the cloud commercial policy.
 - [ADR-0009 — open-source strategy](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0009-open-source-strategy.md) supersedes ADR-0003 (hosted-only strategy; removed from the tree, recoverable from git history).
