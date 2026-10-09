@@ -8,7 +8,7 @@
 > **Superseded as a current architecture reference (GitHub #92).** This
 > pre-multi-tenant research describes phased internal/single-tenant assumptions
 > that current code has passed. It remains useful only as historical rationale;
-> use `docs/architecture/current-state.md` and executable sources for current
+> use [Architecture Overview](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview) and executable sources for current
 > architecture.
 
 **Status:** Research complete; implementation-phase record, not current guidance.

@@ -61,4 +61,4 @@
 
 ---
 
-*Part of the docs/ai/ set — maintained for AI agent onboarding.*
+*Maintained in the Wiki as a developer terminology reference.*

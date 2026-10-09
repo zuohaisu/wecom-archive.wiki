@@ -106,4 +106,4 @@ The archive worker runs sync **then** decrypt. If only sync runs (decrypt fails)
 
 ---
 
-*Part of the docs/ai/ set — maintained for AI agent onboarding.*
+*Maintained in the Wiki as a developer reference.*

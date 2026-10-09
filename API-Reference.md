@@ -290,7 +290,7 @@ constructs a Qiniu/CDN URL itself.
   `tenant_id` column diverged from its parent message's would still be
   denied). For Qiniu-backed rows there is one more check before a signed
   URL is ever minted: the object key's own `tenants/{tenant_id}/` prefix
-  must agree with the authenticated tenant — see `docs/ops/media_storage_ops.md`.
+  must agree with the authenticated tenant — see [Media Storage Operations](https://github.com/zuohaisu/wecom-archive/wiki/Media-Storage-Operations).
 - **Success response** (`200`), shape shared by both storage backends:
 
   ```json

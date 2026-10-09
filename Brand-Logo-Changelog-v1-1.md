@@ -24,7 +24,7 @@
 ## 与设计系统的关系
 
 - 侧栏品牌区（`.sidenav-brand` / `.sidenav-logo`，24px）请改用 `favicon/icon-tile-24.svg`；`icon-tile.svg` 保留给 App 图标（iOS 圆角比例）。
-- 设计系统主色 `--color-primary: #1677ff`（白底 4.10:1）与 Crown Blue 500 `#1F5CC4`（6.20:1）并存会互相打架。BRAND.md §6.4 已建议迁移，本轮不动标志颜色，待拍板。
+- 设计系统主色 `--color-primary: #1677ff`（白底 4.10:1）与 Crown Blue 500 `#1F5CC4`（6.20:1）并存会互相打架。[Brand Guidelines](https://github.com/zuohaisu/wecom-archive/wiki/Brand-Guidelines) §6.4 已建议迁移，本轮不动标志颜色，待拍板。
 
 ## 待处理
 

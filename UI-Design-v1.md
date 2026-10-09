@@ -16,7 +16,7 @@ The **shipped UI baseline** for Crowntime WeCom Archive (康冠时代 企业微�
 
 ## How to use this project
 
-- `brief/design-agent-prompt-2026-07-28.md` — the actual design brief. Start here for scope, constraints, and the page list (v1).
+- [UI Design Brief v1](https://github.com/zuohaisu/wecom-archive/wiki/UI-Design-Brief-v1) — the actual design brief. Start here for scope, constraints, and the page list (v1).
 - `tokens/base.css` — the pre-existing live CSS in production today (superseded by `styles.css`, kept for diffing). It is intentionally minimal (a prototype baseline). Preserve its semantic class names (`.badge`, `.badge-success`, `.badge-failed`, `.badge-pending`, table/form/link styles) and **extend them with CSS variables** rather than replacing or renaming them — engineering wires these classes into server-rendered templates already.
 - `tokens/diagnostics.css` — supplementary styles for the diagnostics page.
 - `reference/*.html` — the 5 pages already implemented and live (`review_console.html`, `messages.html`, `search.html`, `message_detail.html`, `diagnostics.html`, plus the `message_detail_404.html` empty state). These are Jinja/SSR templates with vanilla-JS hooks, not static mockups — treat them as ground truth for existing information density, layout, and interaction patterns. New pages must feel like siblings of these, not a redesign of them.

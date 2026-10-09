@@ -9,7 +9,7 @@ See also the [Historical Architecture Map](https://github.com/zuohaisu/wecom-arc
 > Historical QA artifact from the 2026-07-10 documentation refresh review.
 > This report captures a point-in-time assessment before subsequent fixes and
 > is not a current-source claim. Use `AGENTS.md` and
-> `docs/architecture/current-state.md` as the current documentation hierarchy.
+> [Architecture Overview](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview) as the current documentation entry point.
 
 **Generated:** 2026-07-10
 
@@ -131,7 +131,7 @@ A new AI agent entering this repository for the first time can understand the pr
 
 ---
 
-*Generated as part of Project Documentation Refresh. For questions, see docs/ai/onboarding.md.*
+*Generated as part of Project Documentation Refresh. For current onboarding, see [Developer Onboarding](https://github.com/zuohaisu/wecom-archive/wiki/Developer-Onboarding).*
 
 ## Historical Task Tracking Fragment
 
