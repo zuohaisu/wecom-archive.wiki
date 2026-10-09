@@ -20,6 +20,7 @@
 [贡献与本地开发](https://github.com/zuohaisu/wecom-archive/blob/main/CONTRIBUTING.md)
 [开发者专题](https://github.com/zuohaisu/wecom-archive/wiki/Developer-Deep-Dives) · [研究档案](https://github.com/zuohaisu/wecom-archive/wiki/Research-Archive)
 [设计档案](https://github.com/zuohaisu/wecom-archive/wiki/Design-Archive)
+[仓库保留文档索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents)
 
 **项目来时路**
 

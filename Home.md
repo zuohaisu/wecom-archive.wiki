@@ -20,6 +20,7 @@
 - [开发者专题](https://github.com/zuohaisu/wecom-archive/wiki/Developer-Deep-Dives) — 设计细节、AI 文档、工程记录。
 - [研究档案](https://github.com/zuohaisu/wecom-archive/wiki/Research-Archive) — 历史可行性研究与迁移方案。
 - [设计档案](https://github.com/zuohaisu/wecom-archive/wiki/Design-Archive) — 产品 UI、品牌与标志交付记录。
+- [仓库保留文档索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents) — 运行时、部署、测试与项目协作所需文件的统一入口。
 
 ## 项目故事
 

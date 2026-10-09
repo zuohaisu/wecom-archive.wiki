@@ -34,4 +34,4 @@ These pages contain design details, operational concepts, and historical records
 - [Research Archive](https://github.com/zuohaisu/wecom-archive/wiki/Research-Archive) — earlier provider, storage, and WeCom feasibility work.
 - [Ruff Migration](https://github.com/zuohaisu/wecom-archive/wiki/Ruff-Migration) — tooling migration record.
 
-The repository retains ADRs, release records, runtime AI knowledge sources, and documentation required by build, tests, or deployment tools. See [Architecture Overview](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview) for the current map.
+The repository retains ADRs, release records, runtime AI knowledge sources, and documentation required by build, tests, or deployment tools. See the [repository-required documents index](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents) for every retained path and [Architecture Overview](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview) for the current map.
