@@ -20,7 +20,7 @@ Versioned in this repository:
 | Checkout ownership-transition preflight (GH-121) | `scripts/deploy_preflight.sh` | Read-only target-tree versus untracked-working-tree collision check, used by CD before checkout and by direct/manual deploys |
 | Revision verification | `backend/scripts/verify_alembic_head.py` | Non-interactive DB-revision-vs-repo-head check used by the deploy script and independently testable |
 | Deploy integration tests | `scripts/tests/deploy_server.bats` | Mocked end-to-end coverage of the deploy script's ordering and rollback behavior |
-| Deploy sudoers capability model (GH-133) | `scripts/deploy_server.sh` | The script documents the host capabilities used by this deployment. Production-specific sudoers rules and migration steps are not included; adapt permissions to your own host using [least-privilege guidance](Operations#least-privilege-deployment) |
+| Deploy sudoers capability model (GH-133) | `scripts/deploy_server.sh` | The script documents the host capabilities used by this deployment. Production-specific sudoers rules and migration steps are not included; adapt permissions to your own host using [least-privilege guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#least-privilege-deployment) |
 | Scheduled-workload manifest (GH-104) | [`deploy/systemd/WORKLOAD_MANIFEST`](https://github.com/zuohaisu/wecom-archive/blob/main/deploy/systemd/WORKLOAD_MANIFEST) | The authoritative classification (required/deferred/manual-oneshot/deprecated/static-helper/template/out-of-scope) for every unit below; `MANAGED_UNITS` is a mechanical view of it |
 | Scheduled-workload assertion (GH-104) | `scripts/assert_scheduled_workloads.sh` (+ `scripts/tests/assert_scheduled_workloads.bats`) | Repo-mode: manifest/MANAGED_UNITS/ExecStart consistency (CI-safe). `--server` mode: real installed/enabled/active state — run on the host post-deploy |
 | Worker unit | `deploy/systemd/wecom-archive-worker.service` | One-shot sync + decrypt |
@@ -43,15 +43,15 @@ Versioned in this repository:
 | AI KB gap report unit/timer | `deploy/systemd/wecom-ai-kb-gap-report.{service,timer}` | Weekly (Mon 06:00) Markdown candidate-improvement report under `docs/ai/reports/` — never creates, changes, or closes GitHub Issues (RND-359) |
 | AI retention sweep unit/timer | `deploy/systemd/wecom-ai-retention-sweep.{service,timer}` | Daily (03:30) deletes AI chat sessions/messages past `AI_RETENTION_DAYS` (default 90) (RND-359) |
 | Backup unit/timer | `deploy/systemd/wecom-backup.{service,timer}` | Daily (03:17) encrypted DB + media backup (RND-193); listed in `MANAGED_UNITS` as of GH-104 — cadence/retention/encryption unchanged |
-| Recovery-config bundle (GH-105) | Internal recovery helper, not included in this snapshot | Use the [generic backup and recovery guidance](Operations#backup-and-recovery) to design an encrypted recovery process for your own environment |
+| Recovery-config bundle (GH-105) | Internal recovery helper, not included in this snapshot | Use the [generic backup and recovery guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#backup-and-recovery) to design an encrypted recovery process for your own environment |
 | DR destination-side pull/verify (GH-105) | Internal recovery helper, not included in this snapshot | Configure independent off-host backup storage and verification appropriate to your deployment; this snapshot does not provide or configure a destination |
 | Disk/resource usage check unit/timer | `deploy/systemd/wecom-disk-usage-check.{service,timer}` | Every 15 minutes (`:9/15`) capacity/webhook alerting (RND-193); listed in `MANAGED_UNITS` as of GH-104, cadence unchanged |
-| Job-failure alert unit (templated) | `deploy/systemd/wecom-job-failure-alert@.service` | `OnFailure=` target for critical one-shot units; POSTs through the `ALERT_WEBHOOK_URL` contract (GH-107; see [generic alerting guidance](Operations#alerts-and-uptime)) |
-| Wildcard SSL renewal unit/timer (GH-104 Follow-up B) | `deploy/systemd/qiniu-ssl-renew-wildcard.{service,timer}`, `ssl-renew/renew-wildcard.sh` | A provider-specific wildcard renewal example; the domain, provider credentials, and host installation steps must be replaced for your environment. See [TLS guidance](Operations#tls-and-provider-specific-tooling) |
+| Job-failure alert unit (templated) | `deploy/systemd/wecom-job-failure-alert@.service` | `OnFailure=` target for critical one-shot units; POSTs through the `ALERT_WEBHOOK_URL` contract (GH-107; see [generic alerting guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#alerts-and-uptime)) |
+| Wildcard SSL renewal unit/timer (GH-104 Follow-up B) | `deploy/systemd/qiniu-ssl-renew-wildcard.{service,timer}`, `ssl-renew/renew-wildcard.sh` | A provider-specific wildcard renewal example; the domain, provider credentials, and host installation steps must be replaced for your environment. See [TLS guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#tls-and-provider-specific-tooling) |
 | GitHub Actions CI | `.github/workflows/ci.yml` + `.github/workflows/test.yml` | Required PR/merge-queue compile, migration, schema-drift, script-safety, and test gates |
-| Hosted GitHub Actions CD | Internal workflow, not included in this snapshot | Hosted deployments use a separate controlled workflow; self-hosters should use their own reviewed release process (see [least-privilege deployment guidance](Operations#least-privilege-deployment)) |
+| Hosted GitHub Actions CD | Internal workflow, not included in this snapshot | Hosted deployments use a separate controlled workflow; self-hosters should use their own reviewed release process (see [least-privilege deployment guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#least-privilege-deployment)) |
 | GitHub Actions external uptime check | `.github/workflows/uptime-check.yml` | Manual-only workflow; checks the HTTPS base URL configured through the `UPTIME_BASE_URL` repository variable, then `/health/ready`, and alerts on failure (GH-107). Forks have no production URL default. |
-| Controlled non-production deployment | Hosted staging workflow and host-specific assets (not included in this snapshot) | The internal staging procedure is not distributed. For your own installation, use a separately isolated non-production environment; see [isolation guidance](Operations#non-production-isolation) |
+| Controlled non-production deployment | Hosted staging workflow and host-specific assets (not included in this snapshot) | The internal staging procedure is not distributed. For your own installation, use a separately isolated non-production environment; see [isolation guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#non-production-isolation) |
 
 Not versioned in this repository:
 
@@ -140,7 +140,7 @@ local-only deployments never need `QINIU_*` configured. See
 `.env.example` for the required variables (`QINIU_ACCESS_KEY`,
 `QINIU_SECRET_KEY`, `QINIU_BUCKET`, `QINIU_DOMAIN` — must be a full
 `https://` URL). The per-row storage model and provider boundary are described
-in [object-storage guidance](Operations#object-storage); choose and configure
+in [object-storage guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#object-storage); choose and configure
 a provider appropriate to your deployment.
 
 ---
@@ -247,7 +247,7 @@ actually installed on the host, because CD only ever restarted the main
 app service; installing a new systemd unit had always been this separate,
 easy-to-forget manual step. It needs a one-time sudoers grant (see the
 "Server (sudo) Prerequisites" comment at the top of `deploy_server.sh`,
-and the [least-privilege deployment guidance](Operations#least-privilege-deployment) —
+and the [least-privilege deployment guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#least-privilege-deployment) —
 without it, step 10 logs a WARN per unit and the deploy still succeeds, it
 just does not self-heal the missing unit. Only add a unit to
 `MANAGED_UNITS` when you want it kept in sync and enabled automatically on
@@ -297,7 +297,7 @@ sudo systemctl status wecom-archive-reachability-check.timer --no-pager
 
 It is a best-effort diagnostic: its failure never changes a successful archive
 worker's outcome. For generic invocation and diagnostics guidance, see
-[worker diagnostics](Operations#worker-diagnostics). To
+[worker diagnostics](https://github.com/zuohaisu/wecom-archive/wiki/Operations#worker-diagnostics). To
 roll back, an operator disables this timer before reverting the corresponding
 code and reviewed migration.
 
@@ -322,7 +322,7 @@ Export generation and seven-day cleanup (RND-360; GH-104: listed in
 Before this unit is deployed/updated, apply Alembic migrations through `0050`, set a
 public HTTPS `ADMIN_DOMAIN`, and configure transactional email (`EMAIL_PROVIDER=resend`,
 `RESEND_API_KEY`, and a verified `EMAIL_FROM` for your sending domain; see
-[mail configuration guidance](Operations#email-and-cloud-only-operations)).
+[mail configuration guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#email-and-cloud-only-operations)).
 Export requests are rejected when either the requesting Owner email or email transport is not
 configured. `EXPORT_JOB_BATCH_SIZE` defaults to `1` and is capped at `5`; keep
 it at `1` on the supported 2C2G host. Full-media ZIP jobs require the Qiniu
@@ -378,7 +378,7 @@ guidance](OPERATIONS.md#backup-and-recovery) when designing your own procedure.
 
 Company-specific worker runbooks are not included in this snapshot. For
 self-hosted installations, use the versioned unit files and
-[generic worker guidance](Operations#background-workers); do not copy
+[generic worker guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#background-workers); do not copy
 another operator's service overrides or incident procedures.
 
 ---
@@ -488,7 +488,7 @@ failure. An operator must:
 4. retry the standard CD workflow.
 
 The wildcard SSL migration has additional host-specific adoption steps that
-are not included. See the [generic TLS guidance](Operations#tls-and-provider-specific-tooling)
+are not included. See the [generic TLS guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#tls-and-provider-specific-tooling)
 and adapt the versioned unit and script to your own provider and domain.
 
 **Why the checkout happens in the workflow, not only in
@@ -837,7 +837,7 @@ never receives application runtime secrets. The non-production service loads
 only its protected host EnvironmentFile and fails before startup if its
 ownership, `0600` mode, isolation marker or safety policy is wrong.
 
-Follow the [non-production isolation guidance](Operations#non-production-isolation)
+Follow the [non-production isolation guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#non-production-isolation)
 when designing your own test environment. The hosted staging resource names,
 credentials, and deployment procedure are not included. Do not use production
 `deploy.yml`, production `.env`, production workers, or production credentials
@@ -862,7 +862,7 @@ These are documentation truths, not hidden assumptions:
   documented as scoped to `wecom-*.timer`/`wecom-*.path` only —
   `qiniu-ssl-renew-wildcard.timer` (GH-104 Follow-up B) needs one
   host-specific permissions before its first automated enable can succeed.
-  Follow the [least-privilege guidance](Operations#least-privilege-deployment)
+  Follow the [least-privilege guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#least-privilege-deployment)
   rather than copying another deployment's grant. The
   deploy degrades to a non-fatal WARN for this one unit until that grant
   exists, identical to any other unit's missing-sudoers behavior
@@ -870,7 +870,7 @@ These are documentation truths, not hidden assumptions:
   off-host destination is configured by this repository. Operators must
   arrange and verify independent copies of encrypted database/media backups
   and recovery configuration. See the
-  [generic backup and recovery guidance](Operations#backup-and-recovery)
+  [generic backup and recovery guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#backup-and-recovery)
   and configure an off-host destination for your own deployment.
 
 Keep this document honest if that boundary changes.

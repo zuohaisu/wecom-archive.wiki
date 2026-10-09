@@ -9,7 +9,7 @@ Source of truth:
 - interactive OpenAPI UI at `/docs`
 
 This document focuses on the stable HTTP surface and the auth model. For ORM
-details, see [DATA_MODEL.md](Data-Model).
+details, see [DATA_MODEL.md](https://github.com/zuohaisu/wecom-archive/wiki/Data-Model).
 
 ---
 

@@ -8,7 +8,7 @@ your own infrastructure.
 
 ## Least-privilege deployment
 
-Start with the repository's [deployment guide](Deployment) and
+Start with the repository's [deployment guide](https://github.com/zuohaisu/wecom-archive/wiki/Deployment) and
 [environment-variable example](https://github.com/zuohaisu/wecom-archive/blob/main/.env.example). Keep secrets in a protected
 configuration store, not in source control, shell history, issue reports, or
 logs. Use a dedicated service identity and grant only the host operations your
@@ -61,7 +61,7 @@ as appropriate for your own service-level requirements.
 ## Background workers
 
 The versioned systemd units and worker entry points are listed in the
-[deployment guide](Deployment#repo-owned-deployment-assets) and workload
+[deployment guide](https://github.com/zuohaisu/wecom-archive/wiki/Deployment#repo-owned-deployment-assets) and workload
 manifest. On your own host, inspect the unit configuration, service status, and
 journal using your platform's normal tools. Confirm that the service account,
 working directory, environment, database access, and persistent storage match
@@ -84,7 +84,7 @@ customer data into public reports.
 
 For a self-hosted installation, configure the enterprise application and
 callback values for your own WeCom tenant using the
-[customer integration guide](WeCom-Integration). Keep callback
+[customer integration guide](https://github.com/zuohaisu/wecom-archive/wiki/WeCom-Integration). Keep callback
 tokens and encryption keys secret, validate callback ownership, and use HTTPS.
 Cloud provider authorization and its production callback procedures are not
 included in this public operations reference.
