@@ -18,11 +18,14 @@
 [API 参考](https://github.com/zuohaisu/wecom-archive/wiki/API-Reference) · [数据模型](https://github.com/zuohaisu/wecom-archive/wiki/Data-Model)
 [部署参考](https://github.com/zuohaisu/wecom-archive/wiki/Deployment) · [运维参考](https://github.com/zuohaisu/wecom-archive/wiki/Operations)
 [贡献与本地开发](https://github.com/zuohaisu/wecom-archive/blob/main/CONTRIBUTING.md)
+[开发者专题](https://github.com/zuohaisu/wecom-archive/wiki/Developer-Deep-Dives) · [研究档案](https://github.com/zuohaisu/wecom-archive/wiki/Research-Archive)
+[设计档案](https://github.com/zuohaisu/wecom-archive/wiki/Design-Archive)
 
 **项目来时路**
 
 [产品演化史](https://github.com/zuohaisu/wecom-archive/wiki/Product-Evolution)
 [独立开发回忆](https://github.com/zuohaisu/wecom-archive/wiki/康冠时代会话存档：我的第一个独立中型软件项目)
+[历史文档记录](https://github.com/zuohaisu/wecom-archive/wiki/Historical-Repository-Notes)
 
 ---
 

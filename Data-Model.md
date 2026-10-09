@@ -4,7 +4,7 @@ PostgreSQL schema reference for WeCom archive messages and the current
 hosted multi-tenant SaaS tenant, identity, billing, and service-lifecycle model.
 
 > **Scope:** this is a schema reference, not the product or runtime authority.
-> Use [`architecture/current-state.md`](https://github.com/zuohaisu/wecom-archive/blob/main/docs/architecture/current-state.md) for the
+> Use [`architecture/current-state.md`](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview) for the
 > current architecture map and `backend/app/db/models.py` plus migrations for
 > executable schema behavior.
 
@@ -77,7 +77,7 @@ GH-94 migration 0075 removes the persisted `is_active` compatibility column
 only after verifying that every legacy value matches lifecycle state. A retained
 API boolean is derived from `lifecycle_status == 'active'`; it is never stored or
 used as authority. Downgrade reconstructs the column from lifecycle state
-without changing that state. See the [retirement record](https://github.com/zuohaisu/wecom-archive/blob/main/docs/architecture/tenant-is-active-compatibility-assessment.md).
+without changing that state. See the [retirement record](https://github.com/zuohaisu/wecom-archive/wiki/Tenant-Is-Active-Retirement).
 
 ---
 
@@ -99,8 +99,7 @@ only its SHA-256 digest is retained until ownership verification completes.
 The row remains after a plan downgrade/expiry so that a later eligible
 subscription can recover configuration. Read-time entitlement checks stop the
 assets and custom host immediately; configuration data is not silently deleted.
-See [custom-branding-operations.md](https://github.com/zuohaisu/wecom-archive/blob/main/docs/custom-branding-operations.md) for the
-managed-edge and callback boundary.
+The managed-edge and callback boundary is governed by the current implementation and tests.
 
 ### `tenant_wecom_configs`
 
@@ -678,7 +677,7 @@ current tenant archive runtime resolves it as the tenant archive credential.
 that plaintext tenant credentials remain supported: tenant-scoped archive
 resolution rejects unreadable/legacy credential formats and fails closed. The
 bootstrap/env compatibility path is retired runtime provenance in
-[`architecture/runtime-debt.md`](https://github.com/zuohaisu/wecom-archive/blob/main/docs/architecture/runtime-debt.md). Do not create
+[`architecture/runtime-debt.md`](https://github.com/zuohaisu/wecom-archive/wiki/Runtime-Debt). Do not create
 or repair a SaaS tenant by copying that legacy format.
 
 ---

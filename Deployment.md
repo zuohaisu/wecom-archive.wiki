@@ -374,7 +374,7 @@ non-blockingly touches a coalescing systemd-path signal only if pending media
 exists. That path starts the existing generic media worker in its own service.
 The rollback drop-ins and backup-first operator procedure are deployment-specific
 and are not included in this snapshot; use the [generic backup and recovery
-guidance](OPERATIONS.md#backup-and-recovery) when designing your own procedure.
+guidance](https://github.com/zuohaisu/wecom-archive/wiki/Operations#backups-and-recovery) when designing your own procedure.
 
 Company-specific worker runbooks are not included in this snapshot. For
 self-hosted installations, use the versioned unit files and

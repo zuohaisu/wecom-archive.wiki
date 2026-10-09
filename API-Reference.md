@@ -149,7 +149,7 @@ UserID, archive content, raw callbacks or keys.
 ### Platform product analytics
 
 `POST /api/product-analytics/events` accepts only the versioned, browser-safe
-allowlist in [`product-analytics-events-v1.md`](https://github.com/zuohaisu/wecom-archive/blob/main/docs/product-analytics-events-v1.md).
+allowlist in [`product-analytics-events-v1.md`](https://github.com/zuohaisu/wecom-archive/wiki/Product-Analytics-Events).
 It derives tenant and admin identity from the authenticated tenant session,
 responds `202` even when best-effort collection is unavailable, and never
 accepts content, query values, media identifiers or credentials.
