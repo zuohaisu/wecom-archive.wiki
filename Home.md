@@ -20,7 +20,7 @@
 - [开发者专题](https://github.com/zuohaisu/wecom-archive/wiki/Developer-Deep-Dives) — 设计细节、AI 文档、工程记录。
 - [研究档案](https://github.com/zuohaisu/wecom-archive/wiki/Research-Archive) — 历史可行性研究与迁移方案。
 - [设计档案](https://github.com/zuohaisu/wecom-archive/wiki/Design-Archive) — 产品 UI、品牌与标志交付记录。
-- [仓库文档全集索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents) — 全部仓库 Markdown 的 Wiki 正文与保留副本索引。
+- [仓库文档全集索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents) · [独立 QA 提示词](https://github.com/zuohaisu/wecom-archive/wiki/Independent-QA-Prompt) — 全部仓库 Markdown 的 Wiki 正文与保留副本索引。
 
 ## 项目故事
 

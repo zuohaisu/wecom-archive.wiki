@@ -8,6 +8,7 @@ The Wiki entry is the reading and editing path; the repository link identifies t
 
 - [Pull request template](https://github.com/zuohaisu/wecom-archive/wiki/Pull-Request-Template) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/.github/PULL_REQUEST_TEMPLATE.md)
 - [Agent instructions](https://github.com/zuohaisu/wecom-archive/wiki/Agent-Instructions) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/AGENTS.md)
+- [Independent QA prompt](https://github.com/zuohaisu/wecom-archive/wiki/Independent-QA-Prompt) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/.agents/prompts/independent-qa.md) — historical Viva-specific test prompt restored at Haisu’s request.
 - [Code of Conduct](https://github.com/zuohaisu/wecom-archive/wiki/Code-of-Conduct) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/CODE_OF_CONDUCT.md)
 - [Contributing](https://github.com/zuohaisu/wecom-archive/wiki/Contributing) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/CONTRIBUTING.md)
 - [README](https://github.com/zuohaisu/wecom-archive/wiki/Repository-README) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/README.md)
