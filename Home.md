@@ -1,6 +1,6 @@
 # 康冠时代会话存档 / CROWN TIME WeCom Archive
 
-这里是项目的公开文档与项目历史。公开说明优先在 Wiki 维护；源代码、快速开始、贡献流程、架构决策记录，以及服务运行时读取的知识库源文件仍在主仓库。
+这里是项目文档的全集与编辑来源，也是项目历史的入口。服务、GitHub 和贡献流程需要的文档仍在主仓库保留同步副本。
 
 ## 用户文档
 
@@ -16,11 +16,11 @@
 - [架构概览](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview) — 组件边界、租户边界和决策记录入口。
 - [API 参考](https://github.com/zuohaisu/wecom-archive/wiki/API-Reference) · [数据模型](https://github.com/zuohaisu/wecom-archive/wiki/Data-Model)
 - [部署参考](https://github.com/zuohaisu/wecom-archive/wiki/Deployment) · [运维参考](https://github.com/zuohaisu/wecom-archive/wiki/Operations)
-- [贡献与本地开发](https://github.com/zuohaisu/wecom-archive/blob/main/CONTRIBUTING.md) — 开发环境、验证与 PR 流程。
+- [贡献与本地开发](https://github.com/zuohaisu/wecom-archive/wiki/Contributing) — 开发环境、验证与 PR 流程。
 - [开发者专题](https://github.com/zuohaisu/wecom-archive/wiki/Developer-Deep-Dives) — 设计细节、AI 文档、工程记录。
 - [研究档案](https://github.com/zuohaisu/wecom-archive/wiki/Research-Archive) — 历史可行性研究与迁移方案。
 - [设计档案](https://github.com/zuohaisu/wecom-archive/wiki/Design-Archive) — 产品 UI、品牌与标志交付记录。
-- [仓库保留文档索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents) — 运行时、部署、测试与项目协作所需文件的统一入口。
+- [仓库文档全集索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents) — 全部仓库 Markdown 的 Wiki 正文与保留副本索引。
 
 ## 项目故事
 
@@ -37,4 +37,4 @@
 
 - [源代码与 README](https://github.com/zuohaisu/wecom-archive)
 - [Issues](https://github.com/zuohaisu/wecom-archive/issues)
-- [架构决策记录](https://github.com/zuohaisu/wecom-archive/tree/main/docs/adr)
+- [架构决策记录](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents#architecture-and-decisions)

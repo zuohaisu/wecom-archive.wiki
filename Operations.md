@@ -120,7 +120,7 @@ operator's keys, bucket, or domain.
 
 TLS termination and certificate renewal are deployment choices. Use a
 certificate workflow appropriate to your domain, provider, and host. The
-repository's [`ssl-renew/` tooling](https://github.com/zuohaisu/wecom-archive/blob/main/ssl-renew/README.md) is provider- and
+repository's [`ssl-renew/` tooling](https://github.com/zuohaisu/wecom-archive/wiki/TLS-Renewal-Tooling) is provider- and
 configuration-specific; review its scripts and example files before adapting
 it. Never reuse another operator's DNS, certificate, or storage credentials.
 
@@ -129,6 +129,6 @@ it. Never reuse another operator's DNS, certificate, or storage credentials.
 Configure email integrations through the variables documented in
 [`.env.example`](https://github.com/zuohaisu/wecom-archive/blob/main/.env.example), using credentials issued for your own
 service. Cloud payment and billing workers are separate from the self-hosted
-archive path; consult the relevant public [billing architecture decision](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0005-saas-billing-lifecycle-refunds-and-service-gates.md)
+archive path; consult the relevant public [billing architecture decision](https://github.com/zuohaisu/wecom-archive/wiki/ADR-0005-Billing-Lifecycle)
 before changing their behavior. Do not enable cloud payment operations as a
 substitute for configuring a self-hosted installation.

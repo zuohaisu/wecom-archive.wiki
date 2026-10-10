@@ -67,7 +67,7 @@ Not versioned in this repository:
 ## Self-hosted Docker Compose path
 
 The community self-host path is a single-host Docker Compose stack described
-in the [README quickstart](https://github.com/zuohaisu/wecom-archive/blob/main/README.md#quick-start).
+in the [README quickstart](https://github.com/zuohaisu/wecom-archive/wiki/Repository-README#quick-start).
 `docker-compose.yml` starts PostgreSQL 16, a one-shot Alembic migration,
 the FastAPI web service, and a separate self-host worker container. The
 Compose configuration forces `APP_EDITION=selfhost`, exposes only the web
@@ -361,7 +361,7 @@ requires a public HTTPS `ADMIN_DOMAIN`, configured transactional email, and a va
 The canonical state machines, bounded retries/leases/idempotency guarantees,
 production aggregate assessment, successful-run evidence, and disable/rollback
 procedure is an internal production runbook and is not distributed. The
-public [billing architecture decision](https://github.com/zuohaisu/wecom-archive/blob/main/docs/adr/0005-saas-billing-lifecycle-refunds-and-service-gates.md)
+public [billing architecture decision](https://github.com/zuohaisu/wecom-archive/wiki/ADR-0005-Billing-Lifecycle)
 records the lifecycle boundaries.
 Do not put payment credentials, order references, customer data, or raw
 provider payloads in deployment evidence.

@@ -17,10 +17,10 @@
 [架构概览](https://github.com/zuohaisu/wecom-archive/wiki/Architecture-Overview)
 [API 参考](https://github.com/zuohaisu/wecom-archive/wiki/API-Reference) · [数据模型](https://github.com/zuohaisu/wecom-archive/wiki/Data-Model)
 [部署参考](https://github.com/zuohaisu/wecom-archive/wiki/Deployment) · [运维参考](https://github.com/zuohaisu/wecom-archive/wiki/Operations)
-[贡献与本地开发](https://github.com/zuohaisu/wecom-archive/blob/main/CONTRIBUTING.md)
+[贡献与本地开发](https://github.com/zuohaisu/wecom-archive/wiki/Contributing)
 [开发者专题](https://github.com/zuohaisu/wecom-archive/wiki/Developer-Deep-Dives) · [研究档案](https://github.com/zuohaisu/wecom-archive/wiki/Research-Archive)
 [设计档案](https://github.com/zuohaisu/wecom-archive/wiki/Design-Archive)
-[仓库保留文档索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents)
+[仓库文档全集索引](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents)
 
 **项目来时路**
 
@@ -35,4 +35,4 @@
 
 ---
 
-[源代码与 README](https://github.com/zuohaisu/wecom-archive) · [架构决策记录](https://github.com/zuohaisu/wecom-archive/tree/main/docs/adr)
+[源代码与 README](https://github.com/zuohaisu/wecom-archive) · [架构决策记录](https://github.com/zuohaisu/wecom-archive/wiki/Repository-Required-Documents#architecture-and-decisions)

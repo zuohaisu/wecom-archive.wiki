@@ -41,7 +41,7 @@
 | 回调 Token（wecom_callback_token） | 用于校验企业微信推送事件签名的令牌（密钥类字段） | 是 | 否 |
 | 回调加密 AES Key（wecom_callback_encoding_aes_key） | 用于解密企业微信推送事件内容的编码密钥（密钥类字段） | 是 | 否 |
 
-以上参数一般在完成企业微信授权/接入配置时由系统或管理员填写，具体获取方式请参见[企业微信接入与常见错误](https://github.com/zuohaisu/wecom-archive/blob/main/docs/kb/customer/wecom-integration.md)。修改这组配置后无需重启服务即可生效，但如果填写有误会直接影响同步和登录功能，建议修改后使用"测试连接"功能验证，并关注同步状态是否恢复正常。
+以上参数一般在完成企业微信授权/接入配置时由系统或管理员填写，具体获取方式请参见[企业微信接入与常见错误](https://github.com/zuohaisu/wecom-archive/wiki/WeCom-Integration)。修改这组配置后无需重启服务即可生效，但如果填写有误会直接影响同步和登录功能，建议修改后使用"测试连接"功能验证，并关注同步状态是否恢复正常。
 
 ## 存储配置（Storage）
 

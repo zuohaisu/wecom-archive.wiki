@@ -12,7 +12,7 @@
 
 ## 部署参考
 
-请先阅读仓库根目录的 [README](https://github.com/zuohaisu/wecom-archive#quick-start)、[`.env.example`](https://github.com/zuohaisu/wecom-archive/blob/main/.env.example) 和 [部署参考](https://github.com/zuohaisu/wecom-archive/blob/main/docs/DEPLOYMENT.md)。部署参考介绍当前版本的应用初始化、数据库迁移、环境变量、后台任务和健康检查；其中示例路径和服务配置仅供参考，部署者必须替换为自己的环境配置，不能复制任何其他环境的 `.env` 或凭据。
+请先阅读仓库根目录的 [README](https://github.com/zuohaisu/wecom-archive#quick-start)、[`.env.example`](https://github.com/zuohaisu/wecom-archive/blob/main/.env.example) 和 [部署参考](https://github.com/zuohaisu/wecom-archive/wiki/Deployment)。部署参考介绍当前版本的应用初始化、数据库迁移、环境变量、后台任务和健康检查；其中示例路径和服务配置仅供参考，部署者必须替换为自己的环境配置，不能复制任何其他环境的 `.env` 或凭据。
 
 基本要求包括：
 
