@@ -28,6 +28,11 @@
 [独立开发回忆](https://github.com/zuohaisu/wecom-archive/wiki/康冠时代会话存档：我的第一个独立中型软件项目)
 [历史文档记录](https://github.com/zuohaisu/wecom-archive/wiki/Historical-Repository-Notes)
 
+**版本记录**
+
+[v1.1.0 GitHub Release](https://github.com/zuohaisu/wecom-archive/releases/tag/v1.1.0)
+[v1.0.0 产品基线详细记录](https://github.com/zuohaisu/wecom-archive/wiki/Release-v1.0.0-Product-Baseline) · [GitHub Release](https://github.com/zuohaisu/wecom-archive/releases/tag/v1.0.0)
+
 ---
 
 [源代码与 README](https://github.com/zuohaisu/wecom-archive) · [架构决策记录](https://github.com/zuohaisu/wecom-archive/tree/main/docs/adr)

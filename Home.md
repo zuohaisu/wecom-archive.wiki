@@ -28,6 +28,11 @@
 - [康冠时代会话存档：我的第一个独立中型软件项目](https://github.com/zuohaisu/wecom-archive/wiki/康冠时代会话存档：我的第一个独立中型软件项目) — 早期项目回忆；部分史实的后续核对见产品演化史的编辑附记。
 - [历史文档记录](https://github.com/zuohaisu/wecom-archive/wiki/Historical-Repository-Notes) — 早期文档盘点与已退役的任务追踪说明。
 
+## 版本记录
+
+- [v1.1.0 GitHub Release](https://github.com/zuohaisu/wecom-archive/releases/tag/v1.1.0) — 首个公开开源版本（2026-10-09）。
+- [v1.0.0 产品基线详细记录](https://github.com/zuohaisu/wecom-archive/wiki/Release-v1.0.0-Product-Baseline) · [GitHub Release](https://github.com/zuohaisu/wecom-archive/releases/tag/v1.0.0) — 历史产品基线为 2026-08-07，GitHub Release 于 2026-10-09 发布。
+
 ## 项目入口
 
 - [源代码与 README](https://github.com/zuohaisu/wecom-archive)

@@ -32,7 +32,3 @@ These files have repository-path dependencies in scripts, manifests, checks, or 
 - [Deployment source](https://github.com/zuohaisu/wecom-archive/blob/main/docs/DEPLOYMENT.md) · [Operations source](https://github.com/zuohaisu/wecom-archive/blob/main/docs/OPERATIONS.md)
 - [Alerting](https://github.com/zuohaisu/wecom-archive/blob/main/docs/operations/alerting.md) · [Deploy sudoers](https://github.com/zuohaisu/wecom-archive/blob/main/docs/operations/deploy-sudoers.md) · [Payment and billing](https://github.com/zuohaisu/wecom-archive/blob/main/docs/operations/payment-billing-runtime.md) · [Scheduled workload manifest](https://github.com/zuohaisu/wecom-archive/blob/main/docs/operations/scheduled-workload-manifest.md)
 - [Reachability automation](https://github.com/zuohaisu/wecom-archive/blob/main/docs/reachability_automation_runbook.md) · [Archive worker](https://github.com/zuohaisu/wecom-archive/blob/main/docs/wecom_archive_worker_runbook.md) · [TLS renewal tooling](https://github.com/zuohaisu/wecom-archive/blob/main/ssl-renew/README.md)
-
-## Release record
-
-- [v1.0.0 repository record](https://github.com/zuohaisu/wecom-archive/blob/main/docs/releases/v1.0.0.md) — retained as the historical product baseline. See the [GitHub Release](https://github.com/zuohaisu/wecom-archive/releases/tag/v1.0.0) for its published release notes.
