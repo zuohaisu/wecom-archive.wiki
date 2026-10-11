@@ -57,7 +57,7 @@ Not versioned in this repository:
 
 | Asset | Status |
 |------|--------|
-| Main web service unit (`wecom-archive.service`) | Operator-managed |
+| Main web service unit (`wecom-archive-365.service`) | Operator-managed |
 | Reverse proxy config (Nginx / equivalent) | Operator-managed |
 | TLS certificates | Operator-managed |
 | `qiniu-telegram-relay.service` | Deprecated stale server artifact, never versioned here; see the included [`WORKLOAD_MANIFEST`](https://github.com/zuohaisu/wecom-archive/blob/main/deploy/systemd/WORKLOAD_MANIFEST) |
@@ -201,12 +201,12 @@ inactive subscription fails closed by design.
 
 ## 4. Main Web Service
 
-The repository does **not** contain the production `wecom-archive.service`
+The repository does **not** contain the production `wecom-archive-365.service`
 unit file. Whatever service manager you use must run the FastAPI app with an
 equivalent working directory and environment to the local command:
 
 ```bash
-cd /srv/apps/wecom-archive/current/backend
+cd /srv/apps/wecom-archive-365/current/backend
 source .venv/bin/activate
 uvicorn app.main:app --host 127.0.0.1 --port 8035
 ```
@@ -519,7 +519,7 @@ see that section for why the ordering matters.
 `alembic upgrade head` runs **on the ECS host**, inside
 `scripts/deploy_server.sh`, using the exact same `backend/.venv` and the
 same `DATABASE_URL` (sourced from `backend/.env`, never echoed) as the
-`wecom-archive.service` process — step **4 of 8**, after
+`wecom-archive-365.service` process — step **4 of 8**, after
 dependencies are installed and the code compiles, and strictly *before*
 the service is ever restarted.
 
@@ -690,7 +690,7 @@ or its test suite, since this count drifts).
 
 The rollback target (`<rollback-target>` above) is read from
 `$DEPLOY_STATE_DIR/last_known_good_sha` (default
-`/srv/apps/wecom-archive/shared/deploy_state/last_known_good_sha` —
+`/srv/apps/wecom-archive-365/shared/deploy_state/last_known_good_sha` —
 deliberately **outside** the git working tree, so it can never trip the
 clean-tree guard in step 1), **not** simply the commit captured right
 before this run's target checkout (call that `PREV_SHA`).
@@ -794,7 +794,7 @@ gates remain in `deploy_server.sh`.
 
 ### 7.8 Operational troubleshooting
 
-Run from `/srv/apps/wecom-archive/current/backend`, as the
+Run from `/srv/apps/wecom-archive-365/current/backend`, as the
 `wecomarchive` user, with the venv activated. None of these print
 `DATABASE_URL` or its password — do not add `env`/`printenv`/`cat .env`
 to this list without redacting.
@@ -809,7 +809,7 @@ alembic heads
 
 # Is the service actually up right now?
 curl -fsS http://127.0.0.1:8035/health/ready; echo
-sudo systemctl status wecom-archive.service --no-pager
+sudo systemctl status wecom-archive-365.service --no-pager
 
 # Manually re-run the full guarded deploy sequence (idempotent; safe to
 # re-run after fixing whatever the last failure reported)
@@ -817,8 +817,8 @@ sudo -u wecomarchive bash scripts/deploy_server.sh
 
 # Inspect what a deploy would restore to if it rolled back right now
 # (the actual rollback target -- see §7.6.1 -- not just current HEAD)
-cat /srv/apps/wecom-archive/shared/deploy_state/last_known_good_sha
-git -C /srv/apps/wecom-archive/current log -1 --format='%H %s'
+cat /srv/apps/wecom-archive-365/shared/deploy_state/last_known_good_sha
+git -C /srv/apps/wecom-archive-365/current log -1 --format='%H %s'
 ```
 
 If `deploy_server.sh` exits non-zero, its own output already states

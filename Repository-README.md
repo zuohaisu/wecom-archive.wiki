@@ -239,7 +239,7 @@ it from Tencent, place it outside version control (the ignored
 
 ## License
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://github.com/zuohaisu/wecom-archive/blob/main/LICENSE)
 
 This project is licensed under the GNU Affero General Public License, version
 3.0 (AGPL-3.0); see [LICENSE](https://github.com/zuohaisu/wecom-archive/blob/main/LICENSE) for the full license text and
@@ -319,8 +319,3 @@ the value you change, then restart the web service and any affected workers.
 After first-run setup, use the authenticated Settings page for subsequent
 changes; use the UI restart indication rather than guessing which processes
 must be restarted.
-
-
-
-
-END

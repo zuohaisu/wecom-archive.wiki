@@ -38,10 +38,10 @@
 | 企业 ID（wecom_corp_id） | 企业微信官方分配的企业 CorpID，用于识别本企业并解析归档消息的所属企业 | 是 | 否 |
 | 应用 ID（wecom_agent_id） | 企业微信自建应用的 AgentID，用于 OAuth 登录等场景 | 是 | 否 |
 | 应用密钥（wecom_oauth_secret） | 企业微信自建应用的 Secret（密钥类字段，掩码展示） | 是 | 否 |
-| 回调 Token（wecom_callback_token） | 用于校验企业微信推送事件签名的令牌（密钥类字段） | 是 | 否 |
-| 回调加密 AES Key（wecom_callback_encoding_aes_key） | 用于解密企业微信推送事件内容的编码密钥（密钥类字段） | 是 | 否 |
 
 以上参数一般在完成企业微信授权/接入配置时由系统或管理员填写，具体获取方式请参见[企业微信接入与常见错误](https://github.com/zuohaisu/wecom-archive/wiki/WeCom-Integration)。修改这组配置后无需重启服务即可生效，但如果填写有误会直接影响同步和登录功能，建议修改后使用"测试连接"功能验证，并关注同步状态是否恢复正常。
+
+**回调 Token 与回调加密 AES Key 不在本页配置。** 这两项属于租户级归档凭据，在租户配置向导（自托管为 `/admin/provisioning/settings`，云托管为企业微信授权开通流程）中随归档凭据一并录入和验证；系统在落库前对其加密，数据库中仅保存密文，页面不回显明文，因此它们不属于"设置"页的可配置项。
 
 ## 存储配置（Storage）
 
@@ -74,6 +74,7 @@
 | 新鲜媒体时间窗口（event_media_download_recent_window_hours） | 事件触发时优先处理多少小时内的新媒体 | 否 | 24 小时 |
 | 失败重试次数上限（event_media_download_retry_count） | 一条媒体下载失败后最多自动重试的次数 | 否 | 3 次 |
 | 重试退避基数（event_media_download_backoff_seconds） | 失败重试之间的退避等待时间基数（秒） | 否 | 30 秒 |
+| 事件触发清扫间隔（event_media_download_sweep_interval_seconds） | 事件触发媒体下载的清扫扫描间隔（秒） | 否 | 15 秒 |
 
 ## 首次初始化（仅新部署）
 
