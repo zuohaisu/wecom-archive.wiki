@@ -49,6 +49,7 @@ The Wiki entry is the reading and editing path; the repository link identifies t
 - [Scheduled workloads](https://github.com/zuohaisu/wecom-archive/wiki/Operations-Scheduled-Workloads) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/docs/operations/scheduled-workload-manifest.md)
 - [Reachability automation](https://github.com/zuohaisu/wecom-archive/wiki/Operations-Reachability) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/docs/reachability_automation_runbook.md)
 - [Archive worker](https://github.com/zuohaisu/wecom-archive/wiki/Operations-Archive-Worker) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/docs/wecom_archive_worker_runbook.md)
+- [Qiniu origin domain HTTPS runbook](https://github.com/zuohaisu/wecom-archive/wiki/Operations-Qiniu-Origin-HTTPS-Runbook) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/docs/operations/qiniu-origin-domain-https-runbook.md)
 - [TLS renewal tooling](https://github.com/zuohaisu/wecom-archive/wiki/TLS-Renewal-Tooling) · [repository copy](https://github.com/zuohaisu/wecom-archive/blob/main/ssl-renew/README.md)
 
 Historical ADR-0001 remains in the [Wiki archive](https://github.com/zuohaisu/wecom-archive/wiki/Historical-ADR-0001-Conversation-Domain-Model). The project story remains in [Product Evolution](https://github.com/zuohaisu/wecom-archive/wiki/Product-Evolution) and the [independent developer retrospective](https://github.com/zuohaisu/wecom-archive/wiki/康冠时代会话存档：我的第一个独立中型软件项目).
