@@ -223,6 +223,11 @@ API 汇总:
 - **Authorization Header**: 由官方 SDK 内部构造并直接设置在 HTTP 请求头上，不经过 shell、不
   经过命令行、不写入任何日志。`qiniu_helper.py` 自身的 `redact()` 函数对任何可能打印的文本
   （错误信息、响应体片段）做二次脱敏，即使响应里意外回显了敏感字段也会被替换为 `[REDACTED]`。
+- **结构化输出边界（GH-237）**: stdout JSON 的 `qiniu_code` 字段曾把响应体里的 `error` 字符串
+  原样复制输出，绕过了 `error` 走的 `redact()` 路径。现在 `qiniu_code` 只接受**归一化的业务码**
+  （整数，或可转成整数的数字串；长度上限 12 位），其余响应文本一律丢弃，并在 `as_dict()`
+  序列化边界再次执行 `redact()` + 归一化作为兜底 —— 即"每个输出字段都必须经过脱敏边界，而不是
+  只有 `error` 字段"。诊断信息仍保留在已脱敏的 `error` 文本里。
 - **异常路径**: 网络异常/超时不使用 Python 异常的默认字符串表示，而是构造只包含"阶段 + 异常
   类型名"的安全消息，避免任何底层库把请求对象内容带进异常文本。
 - **验证**: `ssl-renew/tests/test_qiniu_helper.py` 在进程内断言 stdout/stderr 不含 Secret；
