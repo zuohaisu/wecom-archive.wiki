@@ -54,18 +54,20 @@ EnvironmentFile for naming-convention consistency with every other
      stale), the deploy steps below still run even though acme.sh itself
      didn't renew anything this cycle.
    - anything else — hard failure with a structured diagnostic and exit `1`.
-2. **Local fingerprint check + Qiniu-side verification (GH-232).**
-   `sha256sum` of the current `fullchain.cer`, compared against the last
-   recorded deployed fingerprint. On a match, the script **does not**
-   immediately exit: it reloads the recorded certID from `.deployed_certid`
-   and re-verifies BOTH live Qiniu bindings via
+2. **Local fingerprint check + Qiniu-side verification (GH-232, extended by
+   GH-235).** `sha256sum` of the current `fullchain.cer`, compared against
+   the last recorded deployed fingerprint. On a match, the script **does
+   not** immediately exit: it reloads the recorded certID from
+   `.deployed_certid` and re-verifies BOTH live Qiniu bindings via
    `verify_certID_on_domain` — `media.crowntime.cn` (CDN) and
-   `media-origin.crowntime.cn` (origin). Only when both bindings still
-   carry the recorded certID does it log "cert already deployed — nothing
-   to do" and exit success. A CDN mismatch, an origin rebind, or legacy
-   state with no recorded certID falls through to the full redeploy below
-   (self-heal). This closes the GH-232 hole where a fingerprint-only check
-   masked a silently-failed origin bind for weeks.
+   `media-origin.crowntime.cn` (origin) — distinguishing a confirmed certID
+   mismatch from an API that cannot answer. Only when both bindings are
+   confirmed does it log "cert already deployed — nothing to do" and exit
+   success. A confirmed CDN mismatch, an origin rebind, or legacy state with
+   no recorded certID falls through to the full redeploy below (self-heal).
+   This closes the GH-232 hole where a fingerprint-only check masked a
+   silently-failed origin bind for weeks. See the GH-235 section below for
+   the HTTP 404 case.
 3. **Qiniu upload + bind**: one upload produces a single certID for the
    wildcard certificate, via the same `qiniu_helper.py`/official Qiniu SDK
    path `renew.sh` uses — no second signing implementation.
@@ -113,6 +115,8 @@ remain in the renewal journal and have already passed secret filtering.
 |---|---|---|---|
 | `acme.sh --renew` exits other than 0 or 2 | Hard fail | `1`; one systemd failure alert | Retry on the next daily timer after inspecting the journal, acme.sh/DNS provider credentials, DNS reachability, and ACME state. Do not force issuance to test. |
 | `fullchain.cer` is absent | Hard fail | `1`; one systemd failure alert | Retry after correcting acme certificate state, path, ownership, disk space, or the underlying ACME failure. |
+| CDN verification API returns HTTP 404 (the API cannot see the domain; the production behaviour behind GH-235) | Not drift — require independent evidence | `0` no-op when the live leaf matches; `1` when the live leaf differs; `1` when the probe itself fails | The script probes `media.crowntime.cn:443` with SNI, validates the chain/hostname, and compares the served leaf certificate to the local leaf by DER SHA-256. Matching → "cert already deployed — nothing to do"; differing → the bounded redeploy below; probe failure or uninterpretable evidence → fail closed, no write. Confirm the served certificate with `openssl s_client -connect media.crowntime.cn:443 -servername media.crowntime.cn` before intervening. |
+| Verification API unavailable in any other way (5xx, rate limit, timeout, network error) or a response that cannot be interpreted | Hard fail (GH-235) | `1`; one systemd failure alert | The binding state is UNKNOWN, so the script neither claims success nor rewrites the binding. Inspect the journal and Qiniu reachability/credentials; the next daily timer retries. Do not force a redeploy to "fix" a transient API outage. |
 | Qiniu upload fails | Hard fail | `1`; one systemd failure alert | No fingerprint is written, so the next timer retries after Qiniu credentials, permissions, SDK/runtime, or reachability is repaired. |
 | CDN bind fails | Hard fail | `1`; one systemd failure alert | No fingerprint is written, so the next timer retries after Qiniu HTTPS-domain configuration or binding permissions are fixed. |
 | Origin bind fails | Hard fail (GH-232) | `1`; one systemd failure alert | Qiniu's CDN-domain API cannot manage Kodo source domains (HTTP 612 `no such domain`), so the script cannot self-heal this binding. Follow the console runbook in the die message (Kodo 空间管理 → 365-wecom-media → 域名管理 → 自定义源站域名 → 配置 HTTPS → 更换证书), confirm with `openssl s_client -connect media-origin.crowntime.cn:443 -servername media-origin.crowntime.cn`, then record the current certificate fingerprint in `~/.acme.sh/crowntime.cn/.origin_console_fp`. The marker is fingerprint-bound: every new certificate re-requires the runbook. Until the marker matches, the daily timer keeps failing closed here — that is the intended visible failure, not a false alarm. |
@@ -126,6 +130,10 @@ without changing ACME `0`/`2`, fingerprint-no-op, or Qiniu/CDN hard-failure
 semantics. GH-232 later hardened the origin path and the idempotency check:
 origin bind failures are now hard failures (see the table above), and a
 fingerprint match re-verifies both live Qiniu bindings before exiting.
+GH-235 then separated "the verification API proved drift" from "the
+verification API could not answer" (HTTP 404): the latter now requires
+independent live-TLS evidence before either exiting or rewriting, and every
+other API failure fails closed without a write.
 
 ## GH-232: origin (source) domain API limitation, console runbook, and marker
 
@@ -160,6 +168,47 @@ State files in `~/.acme.sh/crowntime.cn/`: `.deployed_fp` (deployed
 certificate fingerprint), `.deployed_certid` (Qiniu certID corresponding
 to that fingerprint), `.origin_console_fp` (operator-recorded console
 binding marker), plus the pre-existing `.tls_verified` / `.renew.lock`.
+
+## GH-235: the CDN verification API answers HTTP 404 — independent live evidence instead of a daily rebind
+
+`GET /domain/<domain>/httpsconf` (the read-only verification endpoint this
+script uses for `media.crowntime.cn`) answers HTTP 404 in this environment
+even while the certificate is correctly bound and served. Treating that
+404 as "the binding could not be confirmed" made the daily not-due run fall
+through to a full redeploy, so the same unchanged certificate was uploaded
+and CDN-bound every day and generated a Qiniu "修改证书成功" notification
+each time (production: 2026-10-14 → 2026-10-16).
+
+The fix distinguishes three outcomes instead of collapsing them into
+"verify failed":
+
+- **Confirmed certID mismatch** (the API answered, the bound certID differs)
+  — real drift, falls through to the redeploy/self-heal path.
+- **API unavailable: HTTP 404** — the API cannot prove anything either way.
+  The script then requires independent evidence: a read-only SNI probe of
+  `media.crowntime.cn:443` validates the served chain/hostname and compares
+  the served **leaf certificate** to the local leaf by DER SHA-256
+  (`qiniu_helper.py tls-verify`). A match is an idempotent no-op (no upload,
+  no CDN/origin bind, no nginx copy or reload). A mismatch enters the
+  bounded redeploy path. A probe failure, or evidence that cannot be
+  interpreted, fails closed with an alert and no writes.
+- **Any other API failure** (5xx, rate limit, timeout, network error,
+  uninterpretable body) — the binding state is UNKNOWN: the run fails
+  closed with an alert, performs no write, and never falls back to the
+  probe or to a redeploy on a guess.
+
+The live TLS probe is only required when the API cannot answer; an
+API-confirmed binding is not re-probed, so a transient probe failure cannot
+turn a healthy no-op run into a failure. The probe is read-only, needs no
+Qiniu credentials, and is never a write.
+
+**Dry-run**: `renew-wildcard.sh` honours `DRY_RUN=1` completely (GH-235
+follow-up). In dry-run it does not call `acme.sh`, does not invoke any
+`qiniu_helper.py` subcommand (including the read-only probe), does not write
+`.deployed_fp` / `.deployed_certid` / `.origin_console_fp`, does not copy the
+nginx certificate pair, and does not reload nginx — it prints the plan and
+exits `0`. `ACME_STAGING` / `--staging` is still not read by this script
+(existing limitation, unchanged by GH-235).
 
 ## Environment / configuration
 
